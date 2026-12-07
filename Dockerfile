@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM golang:1.26.5-alpine3.23 AS build
+FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine3.23 AS build
 
 ARG TARGETOS
 ARG TARGETARCH
@@ -12,7 +12,7 @@ COPY *.go ./
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
     go build -trimpath -ldflags="-s -w" -o /out/docre
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 COPY --from=build /out/docre /usr/local/bin/docre
 
